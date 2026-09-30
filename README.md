@@ -8,7 +8,8 @@ V1 has these features:
 - **Clock**: the current time and date for where you are, from your computer's time zone.
 - **Background selection**: three bundled, original backgrounds, and your choice is remembered.
 - **Daily focus**: one main priority, shown large in the centre.
-- **To-do list**: add, complete, reopen and delete tasks.
+- **To-do list**: add, complete, reopen, delete and reorder tasks (drag, or the ↑ ↓ buttons).
+- **Quote of the day**: a different motivational line each day.
 
 Everything is stored locally with `chrome.storage.local`. There is no backend,
 no account and no network access, so the dashboard works offline.
@@ -38,7 +39,9 @@ js/storage.js            Promise wrapper for chrome.storage.local and storage ke
 js/background.js         Background list, selector UI, apply/save/restore
 js/clock.js              Live local time, date and time-zone name
 js/focus.js              Daily focus form, display and edit
-js/tasks.js              To-do list: add, toggle, delete, render
+js/tasks.js              To-do list: add, toggle, delete, reorder, render
+js/quotes.js             Picks today's quote and shows it
+js/quotes-list.js        The quotes themselves (edit this to use your own)
 assets/backgrounds/      dawn.svg, lake.svg, night.svg + CREDITS.md
 docs/PRD.md              Product requirements document
 docs/TEST_CHECKLIST.md   Manual test checklist with expected results
@@ -57,6 +60,27 @@ persistence goes through `js/storage.js`. To add a timer or white noise:
 Audio files for white noise would go in `assets/` and be loaded locally, so no
 new permissions are needed for playback inside the new-tab page.
 
+## Quotes
+
+One quote is shown per day, taken in order from `js/quotes-list.js`; after the
+last one the list starts again. The same quote stays all day and a new one
+appears after midnight (your computer's time). The 31 starter lines were
+written for this project. To use your own, edit that file, keeping each line
+in quotes and ending with a comma, then reload the extension:
+
+```js
+export const QUOTES = [
+  'My first quote.',
+  'Another quote — Author Name',
+];
+```
+
+## Reordering tasks
+
+The list order is your priority order and is saved. Drag a task with the mouse
+and drop it where you want it (a yellow line shows the drop position), or use
+the ↑ and ↓ buttons next to each task, which also work with the keyboard.
+
 ## Clock and location
 
 The clock uses the time zone set on your computer, so no location permission
@@ -74,7 +98,7 @@ The clock is not stored anywhere.
 |----------------|----------------------------------------|-----------------------------|
 | `backgroundId` | `"dawn"` \| `"lake"` \| `"night"`      | `"lake"`                    |
 | `focus`        | string                                 | `"Revise chapter 3"`        |
-| `tasks`        | array of `{ id, text, done }`          | `[{"id":"…","text":"Read paper","done":false}]` |
+| `tasks`        | array of `{ id, text, done }`, in display order | `[{"id":"…","text":"Read paper","done":false}]` |
 
 To reset everything, remove and re-add the extension, or run
 `chrome.storage.local.clear()` in the DevTools console of the new-tab page.

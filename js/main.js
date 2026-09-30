@@ -3,9 +3,11 @@
 import { initBackground } from './background.js';
 import { initClock } from './clock.js';
 import { initFocus } from './focus.js';
+import { initQuote } from './quotes.js';
 import { initTasks } from './tasks.js';
 
 initBackground(document.getElementById('bg-options'));
 initClock();
 initFocus();
 initTasks();
+initQuote();

@@ -60,7 +60,8 @@ body {
 
 /* ---------- Layout ----------
    A grid keeps the three areas in separate cells so they cannot overlap:
-   clock and focus in the centre, tasks on the right, background picker bottom-left. */
+   clock and focus in the centre, quote below them, tasks on the right,
+   background picker bottom-left. */
 .layout {
   position: relative;
   min-height: 100vh;
@@ -69,12 +70,13 @@ body {
   grid-template-rows: 1fr auto;
   grid-template-areas:
     ".      focus tasks"
-    "picker focus tasks";
+    "picker quote tasks";
   gap: 24px;
   padding: 24px;
 }
 
 .centre { grid-area: focus; }
+.quote  { grid-area: quote; }
 .tasks  { grid-area: tasks; }
 .bg-picker { grid-area: picker; }
 
@@ -84,6 +86,7 @@ body {
     grid-template-rows: auto;
     grid-template-areas:
       "focus"
+      "quote"
       "tasks"
       "picker";
   }
@@ -157,7 +160,7 @@ input {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
   text-align: center;
   min-width: 0;
 }
@@ -165,7 +168,7 @@ input {
 /* ---------- Clock ---------- */
 .clock-time {
   display: block;
-  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  font-size: clamp(3.5rem, 8vw, 6rem);
   font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -232,10 +235,31 @@ input {
 
 .focus-text {
   margin: 0 0 20px;
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   font-weight: 600;
   line-height: 1.2;
   overflow-wrap: anywhere;
+}
+
+/* ---------- Quote of the day ---------- */
+.quote {
+  align-self: end;
+  margin: 0;
+  text-align: center;
+  min-width: 0;
+}
+
+.quote blockquote {
+  margin: 0;
+}
+
+.quote p {
+  margin: 0 auto;
+  max-width: 520px;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--text-muted);
 }
 
 /* ---------- Tasks ---------- */
@@ -302,6 +326,46 @@ input {
 .task.is-done .task-text {
   text-decoration: line-through;
   color: var(--text-muted);
+}
+
+.task {
+  cursor: grab;
+}
+
+.task.is-dragging {
+  opacity: 0.4;
+}
+
+.task.drop-before {
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.task.drop-after {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.task-move {
+  flex: none;
+  width: 22px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.task-move:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text);
+}
+
+.task-move:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 
 .task-delete {

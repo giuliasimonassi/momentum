@@ -21,18 +21,20 @@ reminder of what to work on, with no sign-up and no data leaving the device.
 - A clock showing the local time, date and time-zone name.
 - Background selection from three bundled images.
 - One daily focus (priority) that can be entered, saved and edited.
-- A to-do list with add, complete, reopen and delete.
+- A to-do list with add, complete, reopen, delete and reorder.
+- A motivational quote that changes every day.
 - Local persistence with `chrome.storage.local`.
 - Keyboard-accessible controls with visible focus indicators.
 
 ### Out of scope (V1)
 
 - Automatic daily reset of the focus.
-- Timer / Pomodoro, white noise, quotes, weather, greetings.
+- Timer / Pomodoro, white noise, weather, greetings.
+- Editing quotes from inside the page, or quotes from an online service.
 - Precise location (Geolocation API) or choosing a different time zone.
 - Accounts, sync across devices (`chrome.storage.sync`), backend, external APIs.
 - User-uploaded backgrounds.
-- Task editing, reordering, due dates or categories.
+- Task editing, due dates or categories.
 - Frameworks and build tools.
 
 ## 4. Constraints
@@ -78,6 +80,17 @@ reminder of what to work on, with no sign-up and no data leaving the device.
 - FR-3.5 Each task has a delete button with an accessible label.
 - FR-3.6 Tasks and their completion states are saved (`tasks`) after every change.
 - FR-3.7 Task text is rendered as plain text (never interpreted as HTML).
+- FR-3.8 The user can change the order of tasks by dragging a task to a new position.
+- FR-3.9 Each task has "Move up" and "Move down" buttons (keyboard-operable); they are
+  disabled at the top and bottom of the list, and keyboard focus stays on the moved task.
+- FR-3.10 The order is saved and restored; a task keeps its completed state when moved.
+
+### FR-4 Quote of the day
+- FR-4.1 A short motivational quote is shown below the focus area.
+- FR-4.2 The quote is chosen from a bundled list by calendar day (computer's time zone):
+  the same quote all day, the next one in the list the following day, cycling at the end.
+- FR-4.3 If the tab is open over midnight, or shown again after midnight, the new quote appears.
+- FR-4.4 Quotes live in one editable file (`js/quotes-list.js`); no network or storage is used.
 
 ## 6. Non-functional requirements
 
@@ -97,7 +110,9 @@ reminder of what to work on, with no sign-up and no data leaving the device.
 6. All V1 functionality works offline.
 7. The interface has no overlapping controls at 1280 × 720.
 8. The extension requests only the permissions needed for V1.
-9. The clock shows the same time and time zone as the computer's own clock, and changes when the minute changes.
+9. Tasks can be reordered by drag and drop and by keyboard, and the new order survives reload and restart.
+10. A different quote is shown on each consecutive day.
+11. The clock shows the same time and time zone as the computer's own clock, and changes when the minute changes.
 
 ## 8. Future ideas (not V1)
 

@@ -130,3 +130,43 @@ I keep track of time while studying.
 - Matches the computer's clock and time zone.
 - Changes when the minute changes, including after returning to the tab.
 - No overlap with other areas at 1280 × 720.
+
+---
+
+## Issue 7: Reorder tasks by priority
+
+**Labels:** `feature`, `accessibility`
+
+**Description**
+As a student, I want to move tasks up and down the list, so that the most
+important one is at the top.
+
+**Tasks**
+- [ ] Drag and drop tasks within the list, with a drop-position indicator
+- [ ] ↑ / ↓ buttons per task with accessible labels, disabled at the ends
+- [ ] Keep keyboard focus on the moved task
+- [ ] Save the new order (array order in `tasks`)
+
+**Acceptance criteria**
+- "eat, sleep, repeat" can become "repeat, eat, sleep" by mouse and by keyboard.
+- Order and completed state survive reload and Chrome restart.
+
+---
+
+## Issue 8: Quote of the day
+
+**Labels:** `feature`
+
+**Description**
+As a student, I want a different motivational quote each day, so that the
+dashboard feels fresh and encouraging.
+
+**Tasks**
+- [ ] `js/quotes-list.js` with an editable list of original or properly credited quotes
+- [ ] `js/quotes.js` choosing one quote per local calendar day, cycling through the list
+- [ ] Refresh after midnight and when the tab becomes visible
+- [ ] Show it below the focus area without overlapping other areas
+
+**Acceptance criteria**
+- Same quote all day; a different one on consecutive days.
+- Works offline; no new permissions.

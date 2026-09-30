@@ -60,6 +60,21 @@ Chrome version: ________ OS: ________ Tester: ________ Date: ________
 | D7 | Untick "Read paper", then reload. | "Read paper" is shown as open (not struck through). | |
 | D8 | Delete "Email tutor" with the × button, then reload. | "Email tutor" is gone; the others remain. | |
 | D9 | Using only the keyboard: Tab to a checkbox and press Space; Tab to a × and press Enter. | Task toggles; task is deleted; keyboard focus stays in the list. | |
+| D10 | Add "eat", "sleep", "repeat". Look at the arrows. | ↑ on "eat" and ↓ on "repeat" are greyed out (disabled). | |
+| D11 | Click ↑ on "repeat" twice. | Order becomes repeat, eat, sleep. | |
+| D12 | Tab to ↑ on a task and press Enter repeatedly. | Task moves up each time; focus stays on that task's arrows. | |
+| D13 | Drag "sleep" with the mouse and drop it above "repeat". | A yellow line shows where it will land; order becomes sleep, repeat, eat. | |
+| D14 | Tick a task, then move it. | It keeps its ticked state in the new position. | |
+| D15 | Reload, then restart Chrome. | The new order is kept both times. | |
+
+## Q. Quote of the day
+
+| # | Steps | Expected result | Pass/Fail |
+|---|-------|-----------------|-----------|
+| Q1 | Open a new tab. | A quote in italics appears below the focus area. | |
+| Q2 | Open several more tabs the same day. | The same quote each time. | |
+| Q3 | Open a new tab the next day (or change the computer's date forward one day and open a new tab). | A different quote. Change the date back afterwards. | |
+| Q4 | Edit a line in `js/quotes-list.js`, reload the extension, open a tab on the day that line is used (or temporarily leave only one quote in the list). | Your edited text appears. | |
 
 ## E. Offline
 
@@ -73,7 +88,7 @@ Chrome version: ________ OS: ________ Tester: ________ Date: ________
 
 | # | Steps | Expected result | Pass/Fail |
 |---|-------|-----------------|-----------|
-| F1 | In DevTools device toolbar, set the viewport to 1280 × 720. Check with (a) no focus and no tasks, (b) a long focus and 20+ tasks. | Clock, focus area, task panel and background selector never overlap; the task list scrolls inside its panel. | |
+| F1 | In DevTools device toolbar, set the viewport to 1280 × 720. Check with (a) no focus and no tasks, (b) a long focus and 20+ tasks. | Clock, focus area, quote, task panel and background selector never overlap; the task list scrolls inside its panel. | |
 | F2 | Check each of the three backgrounds. | All text is clearly readable. | |
 | F3 | Tab through the whole page. | Every control can be reached, in a sensible order, and shows a yellow focus outline. | |
 | F4 | Zoom to 200% (Ctrl/Cmd +). | Content stacks in one column and remains usable (page may scroll). | |
