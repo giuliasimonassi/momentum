@@ -14,6 +14,16 @@ Chrome version: ________ OS: ________ Tester: ________ Date: ________
 | A3 | On the extension card, click **Details** and check the permissions. | No site access or other permissions are listed. `manifest.json` lists only `"storage"`. | |
 | A4 | Click **Errors** on the extension card (if shown) after using every feature. | No errors are listed. | |
 
+## A2. Clock
+
+| # | Steps | Expected result | Pass/Fail |
+|---|-------|-----------------|-----------|
+| K1 | Open a new tab and compare with the computer's clock. | Same hours and minutes; today's weekday, day and month; your time-zone city (e.g. "Rome"). | |
+| K2 | Leave the tab open across a minute change. | The time changes within about a second of the system clock. | |
+| K3 | Switch to another tab for a few minutes, then come back. | The time is correct immediately. | |
+| K4 | Change the computer's time zone (e.g. to New York), restart Chrome and open a new tab. | Time and city name match the new zone. Change the zone back afterwards. | |
+| K5 | Check the permissions on the extension's Details page. | Still no location permission; only storage in `manifest.json`. | |
+
 ## B. Background selection
 
 | # | Steps | Expected result | Pass/Fail |
@@ -63,7 +73,7 @@ Chrome version: ________ OS: ________ Tester: ________ Date: ________
 
 | # | Steps | Expected result | Pass/Fail |
 |---|-------|-----------------|-----------|
-| F1 | In DevTools device toolbar, set the viewport to 1280 × 720. Check with (a) no focus and no tasks, (b) a long focus and 20+ tasks. | Focus area, task panel and background selector never overlap; the task list scrolls inside its panel. | |
+| F1 | In DevTools device toolbar, set the viewport to 1280 × 720. Check with (a) no focus and no tasks, (b) a long focus and 20+ tasks. | Clock, focus area, task panel and background selector never overlap; the task list scrolls inside its panel. | |
 | F2 | Check each of the three backgrounds. | All text is clearly readable. | |
 | F3 | Tab through the whole page. | Every control can be reached, in a sensible order, and shows a yellow focus outline. | |
 | F4 | Zoom to 200% (Ctrl/Cmd +). | Content stacks in one column and remains usable (page may scroll). | |

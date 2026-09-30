@@ -3,8 +3,9 @@
 A personal study dashboard that replaces Chrome's new-tab page. Inspired by
 the idea behind Momentum, but with its own design, code and artwork.
 
-V1 has three features:
+V1 has these features:
 
+- **Clock**: the current time and date for where you are, from your computer's time zone.
 - **Background selection**: three bundled, original backgrounds, and your choice is remembered.
 - **Daily focus**: one main priority, shown large in the centre.
 - **To-do list**: add, complete, reopen and delete tasks.
@@ -35,6 +36,7 @@ css/styles.css           All styling (layout grid, panels, focus indicators)
 js/main.js               Entry point: starts each feature module
 js/storage.js            Promise wrapper for chrome.storage.local and storage keys
 js/background.js         Background list, selector UI, apply/save/restore
+js/clock.js              Live local time, date and time-zone name
 js/focus.js              Daily focus form, display and edit
 js/tasks.js              To-do list: add, toggle, delete, render
 assets/backgrounds/      dawn.svg, lake.svg, night.svg + CREDITS.md
@@ -54,6 +56,17 @@ persistence goes through `js/storage.js`. To add a timer or white noise:
 
 Audio files for white noise would go in `assets/` and be loaded locally, so no
 new permissions are needed for playback inside the new-tab page.
+
+## Clock and location
+
+The clock uses the time zone set on your computer, so no location permission
+and no internet connection are needed. It shows the zone's city name (for
+example "Rome" for `Europe/Rome`). When you travel, it follows your location as
+long as your operating system updates its time zone automatically (Windows:
+Settings → Time & language → "Set time zone automatically"; macOS: System
+Settings → General → Date & Time → "Set time zone automatically using your
+current location"). Time and date formats follow Chrome's language setting.
+The clock is not stored anywhere.
 
 ## Stored data
 

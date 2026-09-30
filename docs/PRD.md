@@ -18,6 +18,7 @@ reminder of what to work on, with no sign-up and no data leaving the device.
 
 - Chrome extension, Manifest V3, loaded unpacked.
 - New-tab override showing the dashboard.
+- A clock showing the local time, date and time-zone name.
 - Background selection from three bundled images.
 - One daily focus (priority) that can be entered, saved and edited.
 - A to-do list with add, complete, reopen and delete.
@@ -27,7 +28,8 @@ reminder of what to work on, with no sign-up and no data leaving the device.
 ### Out of scope (V1)
 
 - Automatic daily reset of the focus.
-- Timer / Pomodoro, white noise, quotes, weather, clock, greetings.
+- Timer / Pomodoro, white noise, quotes, weather, greetings.
+- Precise location (Geolocation API) or choosing a different time zone.
 - Accounts, sync across devices (`chrome.storage.sync`), backend, external APIs.
 - User-uploaded backgrounds.
 - Task editing, reordering, due dates or categories.
@@ -42,6 +44,12 @@ reminder of what to work on, with no sign-up and no data leaving the device.
 - Background, focus, task and storage logic in separate modules.
 
 ## 5. Functional requirements
+
+### FR-0 Clock
+- FR-0.1 The centre of the page shows the current time (hours and minutes) above the focus.
+- FR-0.2 Below it, the date (weekday, day, month) and the name of the local time zone (e.g. "Rome").
+- FR-0.3 Time and date use the computer's time zone and the browser's language; no location permission or network is used.
+- FR-0.4 The time updates at the start of each minute and when the tab becomes visible again.
 
 ### FR-1 Background selection
 - FR-1.1 The extension bundles three background images.
@@ -89,7 +97,8 @@ reminder of what to work on, with no sign-up and no data leaving the device.
 6. All V1 functionality works offline.
 7. The interface has no overlapping controls at 1280 × 720.
 8. The extension requests only the permissions needed for V1.
+9. The clock shows the same time and time zone as the computer's own clock, and changes when the minute changes.
 
 ## 8. Future ideas (not V1)
 
-Focus timer, white-noise player, optional daily focus reset, task editing.
+Focus timer, white-noise player, 12/24-hour toggle, optional daily focus reset, task editing.

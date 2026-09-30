@@ -108,3 +108,25 @@ selector, readable text over every background.
 **Acceptance criteria**
 - No overlapping controls at 1280 × 720, including with many tasks.
 - All controls are keyboard-operable with a visible focus indicator.
+
+---
+
+## Issue 6: Local clock
+
+**Labels:** `feature`
+
+**Description**
+As a student, I want to see the current time and date for where I am, so that
+I keep track of time while studying.
+
+**Tasks**
+- [ ] `js/clock.js` exporting `initClock()`
+- [ ] Show time (HH:MM) and date with `Intl.DateTimeFormat` in the browser's language
+- [ ] Show the local time-zone city from `resolvedOptions().timeZone`
+- [ ] Update at each minute boundary and on `visibilitychange`
+- [ ] No new permissions and no network (no Geolocation API)
+
+**Acceptance criteria**
+- Matches the computer's clock and time zone.
+- Changes when the minute changes, including after returning to the tab.
+- No overlap with other areas at 1280 × 720.
