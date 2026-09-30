@@ -1,0 +1,110 @@
+# Suggested GitHub issues (V1)
+
+Copy each block into a new GitHub issue. Suggested labels are in brackets.
+
+---
+
+## Issue 1: Background selection with three bundled images
+
+**Labels:** `feature`, `v1`
+
+**Description**
+As a student, I want to choose one of three calm backgrounds for my new-tab
+dashboard, so that the page feels pleasant and personal.
+
+**Tasks**
+- [ ] Add three original or suitably licensed images to `assets/backgrounds/` with a credits file
+- [ ] Define the list of backgrounds in `js/background.js`
+- [ ] Render a small, keyboard-accessible thumbnail selector (radio group)
+- [ ] Apply the selected image to the page background
+- [ ] Save the selection as `backgroundId` via `js/storage.js`
+- [ ] Restore it on load; fall back to the first image if missing or invalid
+
+**Acceptance criteria**
+- Selecting a background changes it immediately.
+- After restarting Chrome and opening a new tab, the same background is shown.
+- Works offline; no external requests.
+
+---
+
+## Issue 2: Daily focus (main priority)
+
+**Labels:** `feature`, `v1`
+
+**Description**
+As a student, I want to set one main focus for the day and see it every time
+I open a tab, so that I stay on track.
+
+**Tasks**
+- [ ] Show "What is your main focus today?" with an input and Save button
+- [ ] Trim input and reject empty or whitespace-only values with a message
+- [ ] Save as `focus` via `js/storage.js`
+- [ ] Display the saved focus prominently in the centre
+- [ ] Add Edit (pre-filled) with Cancel/Escape to keep the old value
+- [ ] Do **not** reset automatically each day (V1)
+
+**Acceptance criteria**
+- Saving or editing the focus and reloading shows the latest text.
+- Empty or whitespace-only focus cannot be saved.
+
+---
+
+## Issue 3: To-do list
+
+**Labels:** `feature`, `v1`
+
+**Description**
+As a student, I want a short task list on my new-tab page, so that I can
+track what I need to do today.
+
+**Tasks**
+- [ ] Add form (Enter or Add button); reject empty/whitespace-only input
+- [ ] Render tasks with a checkbox (complete/reopen) and a labelled delete button
+- [ ] Render task text with `textContent` only (no HTML injection)
+- [ ] Save the task array `{ id, text, done }` as `tasks` after every change
+- [ ] Restore tasks on load, ignoring malformed entries
+- [ ] Keep keyboard focus sensible after toggling and deleting
+
+**Acceptance criteria**
+- Adding, completing, reopening or deleting a task and reloading preserves the state.
+- Text such as `<img src=x>` is shown literally.
+
+---
+
+## Issue 4: Storage module
+
+**Labels:** `infrastructure`, `v1`
+
+**Description**
+Provide one module that all features use to read and write
+`chrome.storage.local`, so new features (timer, white noise) can be added
+without duplicating storage code.
+
+**Tasks**
+- [ ] `js/storage.js` exporting `KEYS`, `load(key, fallback)`, `save(key, value)`
+- [ ] Only the `storage` permission in `manifest.json`
+- [ ] Document stored keys in the README
+
+**Acceptance criteria**
+- Feature modules never call `chrome.storage` directly.
+- `manifest.json` requests only `storage`.
+
+---
+
+## Issue 5: Layout, readability and accessibility
+
+**Labels:** `design`, `accessibility`, `v1`
+
+**Description**
+Build a calm layout: central focus area, compact task panel, small background
+selector, readable text over every background.
+
+**Tasks**
+- [ ] CSS grid layout so areas cannot overlap at 1280 × 720
+- [ ] Scrim, text shadow and translucent panels for contrast
+- [ ] Visible `:focus-visible` outlines on every control
+- [ ] Single-column layout on narrow windows / high zoom
+
+**Acceptance criteria**
+- No overlapping controls at 1280 × 720, including with many tasks.
+- All controls are keyboard-operable with a visible focus indicator.

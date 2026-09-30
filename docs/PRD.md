@@ -1,0 +1,95 @@
+# Product Requirements Document: Study Dashboard V1
+
+## 1. Purpose
+
+Students open many browser tabs while studying, and each new tab is a chance
+to get distracted. Study Dashboard replaces Chrome's new-tab page with a calm
+personal dashboard that reminds the user of their main priority and their
+tasks every time they open a tab.
+
+## 2. Target user
+
+A single student using Chrome on their own computer, who wants a lightweight
+reminder of what to work on, with no sign-up and no data leaving the device.
+
+## 3. Scope
+
+### In scope (V1)
+
+- Chrome extension, Manifest V3, loaded unpacked.
+- New-tab override showing the dashboard.
+- Background selection from three bundled images.
+- One daily focus (priority) that can be entered, saved and edited.
+- A to-do list with add, complete, reopen and delete.
+- Local persistence with `chrome.storage.local`.
+- Keyboard-accessible controls with visible focus indicators.
+
+### Out of scope (V1)
+
+- Automatic daily reset of the focus.
+- Timer / Pomodoro, white noise, quotes, weather, clock, greetings.
+- Accounts, sync across devices (`chrome.storage.sync`), backend, external APIs.
+- User-uploaded backgrounds.
+- Task editing, reordering, due dates or categories.
+- Frameworks and build tools.
+
+## 4. Constraints
+
+- HTML, CSS and vanilla JavaScript (ES modules) only; no build step.
+- Only the `storage` permission.
+- No network requests; all assets bundled.
+- Original or appropriately licensed assets; no Momentum branding or assets.
+- Background, focus, task and storage logic in separate modules.
+
+## 5. Functional requirements
+
+### FR-1 Background selection
+- FR-1.1 The extension bundles three background images.
+- FR-1.2 A small selector shows the three options as thumbnails.
+- FR-1.3 Selecting an option changes the page background immediately.
+- FR-1.4 The selection is saved to `chrome.storage.local` (`backgroundId`).
+- FR-1.5 On every new tab, the saved background is restored; if none is saved
+  or the saved value is unknown, the first background is used.
+- FR-1.6 The selector is operable with the keyboard (Tab to reach, arrow keys to change).
+
+### FR-2 Daily focus
+- FR-2.1 When no focus is saved, the page shows "What is your main focus today?"
+  with a text input and a Save button.
+- FR-2.2 Saving trims surrounding whitespace and stores the text (`focus`).
+- FR-2.3 Empty or whitespace-only input is rejected with a visible message and nothing is saved.
+- FR-2.4 A saved focus is displayed prominently in the centre.
+- FR-2.5 An Edit control lets the user change the focus; the input is pre-filled.
+  Cancel (or Escape) leaves the saved focus unchanged.
+- FR-2.6 The focus persists until the user changes it (no automatic reset).
+
+### FR-3 To-do list
+- FR-3.1 The user can add a task by typing and pressing Enter or Add.
+- FR-3.2 Empty or whitespace-only tasks are rejected with a visible message.
+- FR-3.3 Each task has a checkbox to mark it complete; unchecking reopens it.
+- FR-3.4 Completed tasks are visually distinct (struck through, muted).
+- FR-3.5 Each task has a delete button with an accessible label.
+- FR-3.6 Tasks and their completion states are saved (`tasks`) after every change.
+- FR-3.7 Task text is rendered as plain text (never interpreted as HTML).
+
+## 6. Non-functional requirements
+
+- NFR-1 Works fully offline.
+- NFR-2 Text is readable over every background (scrim + text shadow + panels).
+- NFR-3 No overlapping controls at 1280 × 720.
+- NFR-4 All controls reachable and usable by keyboard, with a visible focus indicator.
+- NFR-5 Minimum permissions (`storage` only).
+
+## 7. Acceptance criteria
+
+1. After installation, opening a new Chrome tab displays the dashboard.
+2. Selecting a background, restarting Chrome and opening a new tab restores that background.
+3. Saving or editing a priority and reloading preserves the latest text.
+4. Adding, completing, reopening or deleting a task and reloading preserves the updated state.
+5. Empty priorities and tasks cannot be saved.
+6. All V1 functionality works offline.
+7. The interface has no overlapping controls at 1280 × 720.
+8. The extension requests only the permissions needed for V1.
+
+## 8. Future ideas (not V1)
+
+Focus timer, white-noise player, optional daily focus reset, task editing.
