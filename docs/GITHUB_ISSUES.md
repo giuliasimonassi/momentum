@@ -4,16 +4,16 @@ Copy each block into a new GitHub issue. Suggested labels are in brackets.
 
 ---
 
-## Issue 1: Background selection with three bundled images
+## Issue 1: Background selection with bundled images
 
 **Labels:** `feature`, `v1`
 
 **Description**
-As a student, I want to choose one of three calm backgrounds for my new-tab
+As a student, I want to choose one of several calm backgrounds for my new-tab
 dashboard, so that the page feels pleasant and personal.
 
 **Tasks**
-- [ ] Add three original or suitably licensed images to `assets/backgrounds/` with a credits file
+- [ ] Add original or suitably licensed images to `assets/backgrounds/` with a credits file
 - [ ] Define the list of backgrounds in `js/background.js`
 - [ ] Render a small, keyboard-accessible thumbnail selector (radio group)
 - [ ] Apply the selected image to the page background
@@ -170,3 +170,59 @@ dashboard feels fresh and encouraging.
 **Acceptance criteria**
 - Same quote all day; a different one on consecutive days.
 - Works offline; no new permissions.
+
+---
+
+## Issue 9: New backgrounds: sea, rain, rainforest and Circeo
+
+**Labels:** `design`
+
+**Description**
+Replace the first three backgrounds with scenes I like: a sunny beach, a
+rainy sea, a rainforest and Monte Circeo (Latina) seen from Sabaudia.
+
+**Tasks**
+- [ ] Four original SVG illustrations in `assets/backgrounds/`, credited in `CREDITS.md`
+- [ ] Update the list in `js/background.js`; unknown saved IDs fall back to the first
+- [ ] Fit four thumbnails in the selector without overlap at 1280 × 720
+- [ ] Document how to swap in your own photo
+
+**Acceptance criteria**
+- Four backgrounds selectable and restored after restart; text readable on each.
+
+---
+
+## Issue 10: Elegant typography
+
+**Labels:** `design`
+
+**Tasks**
+- [ ] Bundle Cormorant Garamond and Jost (`.woff2`, OFL licence files) in `assets/fonts/`
+- [ ] `css/fonts.css` with `@font-face`; serif for clock/focus/quote/timer, sans for UI
+- [ ] Re-check layout at 1280 × 720
+
+**Acceptance criteria**
+- Fonts load offline with no external requests.
+
+---
+
+## Issue 11: Focus mode with a silent timer
+
+**Labels:** `feature`, `accessibility`
+
+**Description**
+As a student, I want to start a timed focus session that hides distractions
+and tells me when time is up, without any sound.
+
+**Tasks**
+- [ ] `js/focus-mode.js` with `initFocusMode()`
+- [ ] Minutes input (1–180, validated, last value remembered) and Start
+- [ ] Session view: countdown, daily focus, Pause/Resume, End
+- [ ] Store `{ status, endsAt | remainingMs, durationMs }` so it survives restarts; sync tabs with `chrome.storage.onChanged`
+- [ ] Remaining time in the tab title; silent visual end state announced via `aria-live`
+- [ ] No audio and no new permissions
+
+**Acceptance criteria**
+- Start, pause, resume, end work by mouse and keyboard.
+- The session continues across new tabs and a Chrome restart.
+- When time is up: 00:00, completion message, title change, no sound.

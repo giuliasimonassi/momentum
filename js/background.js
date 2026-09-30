@@ -2,9 +2,10 @@ import { KEYS, load, save } from './storage.js';
 
 // Bundled, original artwork (see assets/backgrounds/CREDITS.md).
 export const BACKGROUNDS = [
-  { id: 'dawn', name: 'Dawn hills', file: 'assets/backgrounds/dawn.svg' },
-  { id: 'lake', name: 'Still lake', file: 'assets/backgrounds/lake.svg' },
-  { id: 'night', name: 'Night ridge', file: 'assets/backgrounds/night.svg' },
+  { id: 'sunny-beach', name: 'Sunny beach', file: 'assets/backgrounds/sunny-beach.svg' },
+  { id: 'rainy-sea', name: 'Rainy sea', file: 'assets/backgrounds/rainy-sea.svg' },
+  { id: 'rainforest', name: 'Rainforest', file: 'assets/backgrounds/rainforest.svg' },
+  { id: 'circeo', name: 'Monte Circeo, Sabaudia', file: 'assets/backgrounds/circeo.svg' },
 ];
 
 const DEFAULT_ID = BACKGROUNDS[0].id;

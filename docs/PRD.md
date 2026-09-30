@@ -19,7 +19,9 @@ reminder of what to work on, with no sign-up and no data leaving the device.
 - Chrome extension, Manifest V3, loaded unpacked.
 - New-tab override showing the dashboard.
 - A clock showing the local time, date and time-zone name.
-- Background selection from three bundled images.
+- Background selection from four bundled images (sunny beach, rainy sea, rainforest, Monte Circeo).
+- Focus mode: a silent countdown timer session.
+- Bundled elegant fonts (Cormorant Garamond, Jost).
 - One daily focus (priority) that can be entered, saved and edited.
 - A to-do list with add, complete, reopen, delete and reorder.
 - A motivational quote that changes every day.
@@ -29,7 +31,8 @@ reminder of what to work on, with no sign-up and no data leaving the device.
 ### Out of scope (V1)
 
 - Automatic daily reset of the focus.
-- Timer / Pomodoro, white noise, weather, greetings.
+- Sound of any kind (timer alarms, white noise), weather, greetings.
+- Browser notifications when a session ends; automatic Pomodoro breaks/cycles.
 - Editing quotes from inside the page, or quotes from an online service.
 - Precise location (Geolocation API) or choosing a different time zone.
 - Accounts, sync across devices (`chrome.storage.sync`), backend, external APIs.
@@ -54,13 +57,22 @@ reminder of what to work on, with no sign-up and no data leaving the device.
 - FR-0.4 The time updates at the start of each minute and when the tab becomes visible again.
 
 ### FR-1 Background selection
-- FR-1.1 The extension bundles three background images.
-- FR-1.2 A small selector shows the three options as thumbnails.
+- FR-1.1 The extension bundles four background images: sunny beach, rainy sea, rainforest and Monte Circeo (Latina) seen from Sabaudia.
+- FR-1.2 A small selector shows the four options as thumbnails.
 - FR-1.3 Selecting an option changes the page background immediately.
 - FR-1.4 The selection is saved to `chrome.storage.local` (`backgroundId`).
 - FR-1.5 On every new tab, the saved background is restored; if none is saved
   or the saved value is unknown, the first background is used.
 - FR-1.6 The selector is operable with the keyboard (Tab to reach, arrow keys to change).
+
+### FR-5 Focus mode
+- FR-5.1 A Focus mode panel lets the user enter a duration in whole minutes (1–180, default 25; last value remembered) and start a session.
+- FR-5.2 Invalid durations (empty, non-integer, out of range) are rejected with a message.
+- FR-5.3 During a session, the dashboard (clock, focus form, quote, tasks, pickers) is hidden; the view shows the countdown (MM:SS, or H:MM:SS for an hour or more) and the daily focus if one is set.
+- FR-5.4 The user can pause, resume and end the session; ending returns to the dashboard.
+- FR-5.5 The tab title shows the remaining time while running.
+- FR-5.6 When time runs out there is no sound: the timer shows 00:00 in the accent colour, a "Session complete" message appears (announced to screen readers), and the tab title changes.
+- FR-5.7 The session is stored with an absolute end time, so it continues across new tabs and browser restarts and all open dashboard tabs stay in sync.
 
 ### FR-2 Daily focus
 - FR-2.1 When no focus is saved, the page shows "What is your main focus today?"
@@ -99,6 +111,7 @@ reminder of what to work on, with no sign-up and no data leaving the device.
 - NFR-3 No overlapping controls at 1280 × 720.
 - NFR-4 All controls reachable and usable by keyboard, with a visible focus indicator.
 - NFR-5 Minimum permissions (`storage` only).
+- NFR-6 Elegant typography with bundled, openly licensed fonts (no font CDN).
 
 ## 7. Acceptance criteria
 
@@ -112,8 +125,9 @@ reminder of what to work on, with no sign-up and no data leaving the device.
 8. The extension requests only the permissions needed for V1.
 9. Tasks can be reordered by drag and drop and by keyboard, and the new order survives reload and restart.
 10. A different quote is shown on each consecutive day.
-11. The clock shows the same time and time zone as the computer's own clock, and changes when the minute changes.
+11. A focus session can be started, paused, resumed and ended; it survives restart and ends silently with a visible message.
+12. The clock shows the same time and time zone as the computer's own clock, and changes when the minute changes.
 
 ## 8. Future ideas (not V1)
 
-Focus timer, white-noise player, 12/24-hour toggle, optional daily focus reset, task editing.
+White-noise player, optional end-of-session sound, 12/24-hour toggle, optional daily focus reset, task editing.

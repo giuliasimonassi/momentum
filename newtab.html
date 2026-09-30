@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>New Tab</title>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
   <script type="module" src="js/main.js"></script>
 </head>
@@ -11,6 +12,30 @@
   <div class="scrim" aria-hidden="true"></div>
 
   <main class="layout">
+    <!-- Focus mode: start a timed session -->
+    <section class="panel focus-mode" aria-labelledby="focus-mode-heading">
+      <h2 id="focus-mode-heading" class="panel-title">Focus mode</h2>
+      <form id="session-form" class="session-form" novalidate>
+        <label for="session-minutes">Minutes</label>
+        <input id="session-minutes" class="session-minutes" type="number" min="1" max="180"
+               step="1" value="25" inputmode="numeric" aria-describedby="session-error">
+        <button type="submit" class="btn btn-primary">Start</button>
+      </form>
+      <p id="session-error" class="error" role="alert"></p>
+    </section>
+
+    <!-- Focus mode: running session (replaces the dashboard while active) -->
+    <section id="session-view" class="session-view" aria-labelledby="session-heading" hidden>
+      <p id="session-heading" class="focus-label">Focus mode</p>
+      <p id="session-focus" class="session-focus"></p>
+      <div id="session-time" class="session-time" role="timer" aria-atomic="true">25:00</div>
+      <p id="session-status" class="session-status" aria-live="polite"></p>
+      <div class="session-controls">
+        <button type="button" id="session-pause" class="btn">Pause</button>
+        <button type="button" id="session-end" class="btn">End session</button>
+      </div>
+    </section>
+
     <div class="centre">
       <!-- Clock -->
       <section class="clock" aria-label="Current time">
