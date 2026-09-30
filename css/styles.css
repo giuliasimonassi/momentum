@@ -1,0 +1,338 @@
+:root {
+  --text: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.78);
+  --panel-bg: rgba(15, 20, 30, 0.55);
+  --panel-border: rgba(255, 255, 255, 0.18);
+  --input-bg: rgba(255, 255, 255, 0.12);
+  --accent: #ffd479;
+  --error: #ffb4a8;
+  --focus-ring: #ffd479;
+  --radius: 12px;
+  --shadow-text: 0 1px 3px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background-color: #1d2733;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  text-shadow: var(--shadow-text);
+}
+
+/* Darkens the image slightly so white text stays readable on any background. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Layout ----------
+   A grid keeps the three areas in separate cells so they cannot overlap:
+   focus in the centre, tasks on the right, background picker bottom-left. */
+.layout {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 640px) minmax(300px, 1fr);
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    ".      focus tasks"
+    "picker focus tasks";
+  gap: 24px;
+  padding: 24px;
+}
+
+.focus  { grid-area: focus; }
+.tasks  { grid-area: tasks; }
+.bg-picker { grid-area: picker; }
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "focus"
+      "tasks"
+      "picker";
+  }
+  .focus { min-height: 50vh; }
+  .tasks, .bg-picker { justify-self: center; }
+}
+
+/* ---------- Shared controls ---------- */
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.btn {
+  padding: 0.5em 1em;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  text-shadow: none;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.btn-primary {
+  background: rgba(255, 255, 255, 0.9);
+  color: #17202b;
+  border-color: transparent;
+}
+
+.btn-primary:hover {
+  background: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.error {
+  min-height: 1.25em;
+  margin: 0.5rem 0 0;
+  color: var(--error);
+  font-size: 0.9rem;
+}
+
+.panel {
+  padding: 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  background: var(--panel-bg);
+  backdrop-filter: blur(8px);
+}
+
+.panel-title {
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---------- Daily focus ---------- */
+.focus {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.focus-form,
+.focus-display {
+  width: 100%;
+}
+
+.focus-question {
+  margin: 0 0 20px;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 500;
+}
+
+.focus-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.focus-input {
+  flex: 1 1 280px;
+  max-width: 420px;
+  padding: 0.5em 0.25em;
+  border: 0;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+  background: transparent;
+  font-size: 1.5rem;
+  text-align: center;
+  text-shadow: var(--shadow-text);
+}
+
+.focus-label {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.focus-text {
+  margin: 0 0 20px;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Tasks ---------- */
+.tasks {
+  justify-self: end;
+  align-self: end;
+  width: 320px;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+}
+
+.task-form {
+  display: flex;
+  gap: 8px;
+}
+
+.task-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45em 0.7em;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--input-bg);
+}
+
+.task-input::placeholder {
+  color: var(--text-muted);
+}
+
+.task-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.task input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.task-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.task.is-done .task-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task-delete {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.task-delete:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text);
+}
+
+.task-empty {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Background picker ---------- */
+.bg-picker {
+  justify-self: start;
+  align-self: end;
+  margin: 0;
+  min-width: 0;
+}
+
+.bg-picker legend {
+  float: left;
+  width: 100%;
+}
+
+.bg-options {
+  clear: both;
+  display: flex;
+  gap: 8px;
+}
+
+.bg-option {
+  position: relative;
+  width: 56px;
+  height: 36px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+
+.bg-option:has(input:checked) {
+  border-color: #ffffff;
+}
+
+.bg-option:has(input:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}

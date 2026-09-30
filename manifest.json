@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Study Dashboard",
+  "version": "1.0.0",
+  "description": "A calm new-tab dashboard for studying: a daily focus, a short task list and a choice of backgrounds.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": ["storage"]
+}

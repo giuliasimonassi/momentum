@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <main class="layout">
+    <!-- Daily focus -->
+    <section class="focus" aria-labelledby="focus-heading">
+      <form id="focus-form" class="focus-form" novalidate hidden>
+        <h1 id="focus-heading" class="focus-question">
+          <label for="focus-input">What is your main focus today?</label>
+        </h1>
+        <div class="focus-row">
+          <input id="focus-input" class="focus-input" type="text" maxlength="120"
+                 autocomplete="off" aria-describedby="focus-error">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" id="focus-cancel" class="btn" hidden>Cancel</button>
+        </div>
+        <p id="focus-error" class="error" role="alert"></p>
+      </form>
+
+      <div id="focus-display" class="focus-display" hidden>
+        <p class="focus-label">Today's focus</p>
+        <p id="focus-text" class="focus-text"></p>
+        <button type="button" id="focus-edit" class="btn">Edit focus</button>
+      </div>
+    </section>
+
+    <!-- To-do list -->
+    <section class="panel tasks" aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading" class="panel-title">Tasks</h2>
+      <form id="task-form" class="task-form" novalidate>
+        <label for="task-input" class="visually-hidden">New task</label>
+        <input id="task-input" class="task-input" type="text" maxlength="200"
+               placeholder="Add a task" autocomplete="off" aria-describedby="task-error">
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+      <p id="task-error" class="error" role="alert"></p>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="task-empty" class="task-empty">No tasks yet.</p>
+    </section>
+
+    <!-- Background selector -->
+    <fieldset class="panel bg-picker">
+      <legend class="panel-title">Background</legend>
+      <div id="bg-options" class="bg-options"></div>
+    </fieldset>
+  </main>
+</body>
+</html>
