@@ -1,18 +1,46 @@
 # Study Dashboard (Chrome extension, V1)
 
-A personal study dashboard that replaces Chrome's new-tab page. Inspired by
-the idea behind Momentum, but with its own design, code and artwork.
+My version of the Momentum browser extension: a personal study dashboard that replaces Chrome's
+new-tab page. It is inspired by the idea behind Momentum, but has its own design, code and
+artwork.
 
-V1 has three features:
+![Study Dashboard on a new tab, with a daily focus, a task list and the background picker](docs/screenshot.png)
+
+## Purpose
+
+Every new tab is a chance to get distracted while studying. This extension turns each new tab
+into a calm reminder of what matters today. V1 has three features:
 
 - **Background selection**: three bundled, original backgrounds, and your choice is remembered.
 - **Daily focus**: one main priority, shown large in the centre.
 - **To-do list**: add, complete, reopen and delete tasks.
 
-Everything is stored locally with `chrome.storage.local`. There is no backend,
-no account and no network access, so the dashboard works offline.
+## Data collection
 
-## Install (Load unpacked)
+**Not applicable.** The extension does not collect data from any external source. It makes no
+network requests, and all images are bundled in `assets/`. The only data is what you type in
+(your focus and your tasks) plus your background choice.
+
+## Data persistence
+
+Your focus, tasks and background choice are saved with `chrome.storage.local`, on your own
+computer, so they are still there the next time you open a tab or restart Chrome. Local storage
+was chosen because the dashboard is personal: there is no account, no server, and nothing leaves
+the device. The keys are listed under "Stored data" below.
+
+## User interaction
+
+Open a new tab. The first time, type your main focus for today and press Save. It then appears
+large in the centre, and "Edit focus" changes it. Add tasks in the Tasks panel, tick them off,
+or remove them with ×. Choose a background in the bottom-left corner. Everything works with the
+keyboard, and every control has a visible focus outline.
+
+## Setup
+
+No dependencies, no build step and no configuration are needed. The extension uses only HTML,
+CSS and plain JavaScript modules.
+
+### Install in Chrome (Load unpacked)
 
 1. Download or clone this repository.
 2. Open Chrome and go to `chrome://extensions`.
@@ -75,3 +103,51 @@ key, not a permission.
 
 The background images are original SVG illustrations made for this project;
 see `assets/backgrounds/CREDITS.md`. No Momentum assets or branding are used.
+
+## Learning
+
+**What I learned**
+
+- *How a Chrome extension is put together.* A Manifest V3 extension is a folder with a
+  `manifest.json`. The `chrome_url_overrides.newtab` key replaces the new-tab page with my own
+  HTML page, and the only permission needed is `storage`.
+- *`chrome.storage.local` is asynchronous.* Unlike `localStorage`, it returns Promises, so the
+  page loads saved data with `await` before drawing it. All storage calls go through one small
+  module (`js/storage.js`), so the feature code does not touch the Chrome API directly.
+- *One module per feature.* Background, focus and tasks each live in their own ES module with an
+  `init…()` function. Adding a timer later means adding one module, not editing everything.
+- *Planning before coding.* The product requirements document (`docs/PRD.md`) fixed the V1 scope
+  and listed what was left out on purpose. The test checklist (`docs/TEST_CHECKLIST.md`) turns
+  each requirement into a manual check.
+
+**A challenge and how I approached it**
+
+The challenge was keeping a "replica" original. Copying Momentum's look or images would have been
+easy, but they are not mine to publish. The extension therefore copies the *idea* (a focus and
+tasks on every new tab) with its own layout and three original SVG landscapes, credited in
+`assets/backgrounds/CREDITS.md`. A second, smaller challenge came up when I checked the repository
+before publishing: it had no `.gitignore`, and one commit exposed my personal email address. I
+added a `.gitignore` and switched my Git email to GitHub's private no-reply address for new
+commits (see `AUDIT.md`).
+
+## Limitations and assistance
+
+**Limitations**
+
+- Chrome (and Chromium-based browsers) only. It is installed with "Load unpacked" and is not
+  published in the Chrome Web Store.
+- Left out of V1 on purpose (see `docs/PRD.md`): an automatic daily reset of the focus, a clock,
+  greetings, quotes, weather, a timer, task editing and reordering, and sync between devices.
+- Data lives in one browser profile only. Removing the extension deletes it.
+- The screenshot was taken by loading `newtab.html` in a browser with a stand-in for the
+  `chrome.storage` API and example tasks.
+
+**Assistance**
+
+- **AI:** the code, artwork and documents (`docs/PRD.md`, `docs/TEST_CHECKLIST.md`,
+  `docs/GITHUB_ISSUES.md`) were generated with **Claude Code** (Anthropic's Claude) on the
+  branch `claude/friendly-davinci-j4nmtn`. I reviewed them and merged them in pull request #1.
+- **My role:** I described what to build and directed the work in Claude Code, reviewed and
+  merged it, checked the result against the course requirements, and ran the publication audit
+  (see `AUDIT.md`).
+- **No external libraries, tutorials or Momentum assets were used.**
