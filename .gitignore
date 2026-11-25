@@ -1,0 +1,15 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Packed extension builds (Chrome "Pack extension" output) and private keys
+*.crx
+*.pem
+*.zip
+
+# Environment files (none are needed, but never commit them)
+.env
+.env.*
