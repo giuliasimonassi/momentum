@@ -4,6 +4,10 @@ My version of the Momentum browser extension: a personal study dashboard that re
 new-tab page. It is inspired by the idea behind Momentum, but has its own design, code and
 artwork.
 
+**Live web demo:** <https://giuliasimonassi.github.io/momentum/>. The same page runs as a normal
+website. Outside the extension it saves your data in the browser's `localStorage` instead of
+`chrome.storage`. To use it as a real new-tab page, install the extension (see Setup).
+
 ![Study Dashboard on a new tab, with a daily focus, a task list and the background picker](docs/screenshot.png)
 
 ## Purpose
@@ -138,7 +142,8 @@ commits (see `AUDIT.md`).
   published in the Chrome Web Store.
 - Left out of V1 on purpose (see `docs/PRD.md`): an automatic daily reset of the focus, a clock,
   greetings, quotes, weather, a timer, task editing and reordering, and sync between devices.
-- Data lives in one browser profile only. Removing the extension deletes it.
+- Data lives in one browser profile only. Removing the extension deletes it. The web demo keeps
+  its data in that browser's `localStorage`, separate from the extension.
 - The screenshot was taken by loading `newtab.html` in a browser with a stand-in for the
   `chrome.storage` API and example tasks.
 
