@@ -149,10 +149,15 @@ commits (see `AUDIT.md`).
 
 **Assistance**
 
-- **AI:** the code, artwork and documents (`docs/PRD.md`, `docs/TEST_CHECKLIST.md`,
+- **ChatGPT (prompt writing):** before starting this project, I described to ChatGPT what I
+  wanted to achieve and asked it to turn that into a detailed prompt for Claude Code (Claude Opus
+  5.5). The prompt set out the goal, the steps I wanted followed and the output I expected. I
+  then used it to start the work in Claude Code.
+- **Claude Code (building):** the code, artwork and documents (`docs/PRD.md`, `docs/TEST_CHECKLIST.md`,
   `docs/GITHUB_ISSUES.md`) were generated with **Claude Code** (Anthropic's Claude) on the
   branch `claude/friendly-davinci-j4nmtn`. I reviewed them and merged them in pull request #1.
-- **My role:** I described what to build and directed the work in Claude Code, reviewed and
+- **My role:** I described what to build (first to ChatGPT, to prepare the prompt) and
+  directed the work in Claude Code, reviewed and
   merged it, checked the result against the course requirements, and ran the publication audit
   (see `AUDIT.md`).
 - **No external libraries, tutorials or Momentum assets were used.**
